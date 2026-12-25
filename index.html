@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Knowledge Test PRO</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    -webkit-tap-highlight-color:transparent;
+}
+
+:root{
+    --bg:#08060d;
+    --panel:rgba(24,18,34,.88);
+    --border:rgba(255,255,255,.12);
+    --text:#ffffff;
+    --muted:#bcb0ca;
+    --accent:#a348ff;
+    --red:#ff2859;
+    --green:#41d99b;
+    --gradient:linear-gradient(135deg,#ed2453,#8134e5);
+}
+
+body{
+    margin:0;
+    min-height:100vh;
+    font-family:system-ui,-apple-system,Arial,sans-serif;
+    color:var(--text);
+    background:
+    radial-gradient(ellipse at 5% 10%,#4c0925,transparent 45%),
+    radial-gradient(ellipse at 95% 35%,#32115c,transparent 50%),
+    linear-gradient(145deg,#08060c,#160b20,#09070d);
+    background-attachment:fixed;
+}
+
+button,input,select{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+    color:white;
+    border:1px solid var(--border);
+    border-radius:14px;
+    background:rgba(255,255,255,.06);
+    padding:13px 20px;
+    transition:background .2s,transform .2s;
+}
+
+button:hover{
+    background-color:rgba(255,255,255,.12);
+}
+
+button:active{
+    transform:scale(.97);
+}
+
+button:disabled{
+    opacity:.4;
+    cursor:not-allowed;
+}
+
+.primary{
+    background:var(--gradient);
+    border:none;
+    font-weight:700;
+}
+
+header{
+    text-align:center;
+    padding:30px 15px 20px;
+}
+
+.logo{
+    font-size:clamp(28px,6vw,52px);
+    font-weight:900;
+    letter-spacing:-2px;
+    background:linear-gradient(90deg,#ff426d,#c56cff);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+}
+
+.subtitle{
+    color:var(--muted);
+    margin-top:5px;
+    font-size:14px;
+}
+
+nav{
+    position:sticky;
+    top:0;
+    z-index:20;
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    padding:12px;
+    background:rgba(13,9,20,.94);
+    backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--border);
+}
+
+nav button{
+    flex:1;
+    max-width:210px;
+}
+
+nav button.active{
+    background:var(--gradient);
+    border-color:transparent;
+}
+
+main{
+    max-width:1100px;
+    margin:auto;
+    padding:22px;
+}
+
+.panel{
+    position:relative;
+    overflow:hidden;
+    padding:25px;
+    margin-bottom:18px;
+    border-radius:24px;
+    background:var(--panel);
+    border:1px solid var(--border);
+    box-shadow:0 12px 40px #0004;
+    backdrop-filter:blur(15px);
+}
+
+h1,h2,h3{
+    margin:0 0 15px;
+}
+
+p{
+    line-height:1.55;
+}
+
+.muted{
+    color:var(--muted);
+}
+
+.hidden{
+    display:none!important;
+}
+
+label{
+    display:block;
+    color:var(--muted);
+    margin:12px 0 7px;
+}
+
+select,input:not([type=checkbox]):not([type=range]){
+    width:100%;
+    padding:14px;
+    border-radius:13px;
+    border:1px solid var(--border);
+    background:#15101f;
+    color:white;
+    outline:none;
+    margin-bottom:12px;
+}
+
+select:focus,input:focus{
+    border-color:var(--accent);
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+}
+
+.stat{
+    padding:18px 10px;
+    text-align:center;
+    background:#ffffff08;
+    border:1px solid var(--border);
+    border-radius:18px;
+}
+
+.stat b{
+    display:block;
+    font-size:30px;
+    color:#d694ff;
+}
+
+.stat span{
+    font-size:13px;
+    color:var(--muted);
+}
+
+.progress{
+    height:10px;
+    border-radius:20px;
+    overflow:hidden;
+    background:#ffffff15;
+}
+
+#bar{
+    height:100%;
+    width:0%;
+    background:var(--gradient);
+    transition:width .3s;
+}
+
+.good{
+    border-color:#41d99b80;
+    background:rgba(20,65,48,.85);
+}
+
+.bad{
+    border-color:#ff426880;
+    background:rgba(70,20,37,.85);
+}
+
+.feedback{
+    padding:12px;
+    border-radius:12px;
+    background:#0003;
+    margin-top:8px;
+}
+
+.question-number{
+    color:#cf8aff;
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:1px;
+}
+
+.actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:15px;
+}
+
+.setting{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:12px 0;
+    border-bottom:1px solid var(--border);
+}
+
+.setting input[type=checkbox]{
+    width:22px;
+    height:22px;
+    accent-color:var(--accent);
+}
+
+#snow{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:50;
+}
+
+.flake{
+    position:absolute;
+    top:-40px;
+    color:#eef0ff;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    from{
+        transform:translate(0,-20px) rotate(0deg);
+    }
+    to{
+        transform:translate(45px,110vh) rotate(360deg);
+    }
+}
+
+.drift{
+    position:absolute;
+    bottom:0;
+    left:0;
+    width:100%;
+    height:5px;
+    pointer-events:none;
+    background:linear-gradient(#f4f3ff,#aaa8d4);
+    border-radius:50% 70% 0 0;
+    opacity:.6;
+    transition:height 1s;
+}
+
+.result{
+    text-align:center;
+}
+
+.big-mark{
+    font-size:70px;
+    font-weight:900;
+    color:#d68cff;
+}
+
+.tag{
+    display:inline-block;
+    padding:5px 12px;
+    background:#ffffff10;
+    border-radius:20px;
+    color:var(--muted);
+    font-size:13px;
+}
+
+@media(max-width:700px){
+    main{
+        padding:10px;
+    }
+
+    .panel{
+        padding:17px;
+        border-radius:19px;
+    }
+
+    nav{
+        gap:5px;
+        padding:8px;
+    }
+
+    nav button{
+        padding:10px 4px;
+        font-size:12px;
+    }
+
+    .grid{
+        gap:6px;
+    }
+
+    .stat{
+        padding:12px 5px;
+    }
+
+    .stat b{
+        font-size:23px;
+    }
+
+    .stat span{
+        font-size:11px;
+    }
+
+    .actions button{
+        flex:1;
+    }
+}
+
+@media(prefers-reduced-motion:reduce){
+    .flake{
+        animation:none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="snow"></div>
+
+<header>
+    <div class="logo">Knowledge Test PRO</div>
+    <div class="subtitle">School Learning System</div>
+</header>
+
+<nav id="nav"></nav>
+
+<main>
+    <section id="home"></section>
+    <section id="tasks" class="hidden"></section>
+    <section id="errors" class="hidden"></section>
+    <section id="settings" class="hidden"></section>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+
+const subjects=[
+    "math",
+    "russian",
+    "literature",
+    "history",
+    "geo",
+    "biology",
+    "physics",
+    "chemistry",
+    "english"
+];
+
+const subjectNames={
+ru:[
+    "Математика","Русский язык","Литература",
+    "История","География","Биология",
+    "Физика","Химия","Английский язык"
+],
+en:[
+    "Mathematics","Russian","Literature",
+    "History","Geography","Biology",
+    "Physics","Chemistry","English"
+],
+de:[
+    "Mathematik","Russisch","Literatur",
+    "Geschichte","Geografie","Biologie",
+    "Physik","Chemie","Englisch"
+]
+};
+
+const dictionary={
+ru:{
+home:"Главная",
+tasks:"Задания",
+errors:"Ошибки",
+settings:"Настройки",
+title:"Проверка знаний",
+grade:"Класс",
+subject:"Предмет",
+level:"Сложность",
+easy:"Лёгкая",
+medium:"Средняя",
+hard:"Сложная",
+start:"Начать тест",
+check:"Проверить",
+answer:"Твой ответ",
+right:"Правильный ответ",
+correct:"Верно",
+wrong:"Неверно",
+mark:"Оценка",
+stats:"Статистика",
+attempts:"Попытки",
+best:"Рекорд",
+history:"История ошибок",
+empty:"Пока нет ошибок",
+language:"Язык",
+snow:"Падающий снег",
+drift:"Накопление сугробов",
+speed:"Скорость снега",
+theme:"Цветовая тема",
+reset:"Сбросить прогресс",
+clear:"Очистить ошибки",
+back:"На главную",
+task:"Задание",
+result:"Результат",
+again:"Новый тест",
+all:"Заполни все ответы",
+purple:"Фиолетовая",
+red:"Красная",
+black:"Чёрная",
+blue:"Синяя"
+},
+en:{
+home:"Home",
+tasks:"Tasks",
+errors:"Mistakes",
+settings:"Settings",
+title:"Knowledge test",
+grade:"Grade",
+subject:"Subject",
+level:"Difficulty",
+easy:"Easy",
+medium:"Medium",
+hard:"Hard",
+start:"Start test",
+check:"Check",
+answer:"Your answer",
+right:"Correct answer",
+correct:"Correct",
+wrong:"Incorrect",
+mark:"Grade",
+stats:"Statistics",
+attempts:"Attempts",
+best:"Record",
+history:"Mistake history",
+empty:"No mistakes yet",
+language:"Language",
+snow:"Falling snow",
+drift:"Snowbanks",
+speed:"Snow speed",
+theme:"Color theme",
+reset:"Reset progress",
+clear:"Clear mistakes",
+back:"Home",
+task:"Task",
+result:"Result",
+again:"New test",
+all:"Complete all answers",
+purple:"Purple",
+red:"Red",
+black:"Black",
+blue:"Blue"
+},
+de:{
+home:"Start",
+tasks:"Aufgaben",
+errors:"Fehler",
+settings:"Einstellungen",
+title:"Wissenstest",
+grade:"Klasse",
+subject:"Fach",
+level:"Schwierigkeit",
+easy:"Leicht",
+medium:"Mittel",
+hard:"Schwer",
+start:"Test starten",
+check:"Prüfen",
+answer:"Deine Antwort",
+right:"Richtige Antwort",
+correct:"Richtig",
+wrong:"Falsch",
+mark:"Note",
+stats:"Statistik",
+attempts:"Versuche",
+best:"Rekord",
+history:"Fehlerverlauf",
+empty:"Noch keine Fehler",
+language:"Sprache",
+snow:"Schneefall",
+drift:"Schneehaufen",
+speed:"Geschwindigkeit",
+theme:"Farbthema",
+reset:"Fortschritt löschen",
+clear:"Fehler löschen",
+back:"Start",
+task:"Aufgabe",
+result:"Ergebnis",
+again:"Neuer Test",
+all:"Alle Antworten ausfüllen",
+purple:"Violett",
+red:"Rot",
+black:"Schwarz",
+blue:"Blau"
+}
+};
+
+let saved={};
+
+try{
+    saved=JSON.parse(
+        localStorage.getItem("knowledgePro")||"{}"
+    );
+}catch(e){}
+
+let state={
+    lang:"ru",
+    grade:6,
+    subject:"math",
+    level:1,
+    snow:true,
+    drift:true,
+    speed:5,
+    theme:"purple",
+    attempts:0,
+    best:0,
+    errors:[],
+    results:[],
+    ...saved
+};
+
+let current=[];
+let answers=[];
+let finished=false;
+let score=0;
+let mark=0;
+let active="home";
+let snowHeight=5;
+
+const t=k=>dictionary[state.lang][k]||k;
+
+function save(){
+    try{
+        localStorage.setItem(
+            "knowledgePro",
+            JSON.stringify(state)
+        );
+    }catch(e){}
+}
+
+function esc(s){
+    return String(s).replace(/[&<>"']/g,c=>({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    }[c]));
+}
+
+function subjectName(s){
+    return subjectNames[state.lang][
+        subjects.indexOf(s)
+    ];
+}
+
+function rand(a,b){
+    return Math.floor(Math.random()*(b-a+1))+a;
+}
+
+function pick(arr){
+    return arr[rand(0,arr.length-1)];
+}
+
+function shuffle(arr){
+    let a=[...arr];
+    for(let i=a.length-1;i>0;i--){
+        let j=rand(0,i);
+        [a[i],a[j]]=[a[j],a[i]];
+    }
+    return a;
+}
+
+function normalize(s){
+    return String(s)
+    .toLowerCase()
+    .trim()
+    .replace(/ё/g,"е")
+    .replace(/,/g,".")
+    .replace(/\s+/g," ")
+    .replace(/[.!?]+$/g,"")
+    .replace(/\s*;\s*/g,";")
+    .replace(/−/g,"-");
+}
+
+function isCorrect(answer,q){
+    const options=String(q[1]).split("|");
+
+    return options.some(v=>{
+        if(normalize(answer)===normalize(v)){
+            return true;
+        }
+
+        const a=normalize(answer);
+        const b=normalize(v);
+
+        if(a!==""&&b!==""&&
+        Number.isFinite(Number(a))&&
+        Number.isFinite(Number(b))){
+            return Math.abs(Number(a)-Number(b))<0.001;
+        }
+
+        return false;
+    });
+}
+
+function tab(id){
+    active=id;
+
+    document.querySelectorAll("main>section")
+    .forEach(e=>{
+        e.classList.toggle("hidden",e.id!==id);
+    });
+
+    document.querySelectorAll("nav button")
+    .forEach(e=>{
+        e.classList.toggle(
+            "active",e.dataset.tab===id
+        );
+    });
+
+    if(id==="home")renderHome();
+    if(id==="tasks")renderTasks();
+    if(id==="errors")renderErrors();
+    if(id==="settings")renderSettings();
+
+    window.scrollTo({top:0,behavior:"smooth"});
+    decorate();
+}
+
+function nav(){
+    $("nav").innerHTML=
+    ["home","tasks","errors","settings"]
+    .map(id=>`
+        <button data-tab="${id}"
+        onclick="tab('${id}')">
+        ${t(id)}
+        </button>
+    `).join("");
+}
+
+function renderHome(){
+    $("home").innerHTML=`
+    <div class="panel">
+        <h1>${t("title")}</h1>
+
+        <label>${t("grade")}</label>
+        <select onchange="state.grade=+this.value;save()">
+        ${Array.from({length:10},(_,i)=>`
+        <option value="${i+2}"
+        ${state.grade===i+2?"selected":""}>
+        ${i+2}
+        </option>
+        `).join("")}
+        </select>
+
+        <label>${t("subject")}</label>
+        <select onchange="state.subject=this.value;save()">
+        ${subjects.map(s=>`
+        <option value="${s}"
+        ${state.subject===s?"selected":""}>
+        ${subjectName(s)}
+        </option>
+        `).join("")}
+        </select>
+
+        <label>${t("level")}</label>
+        <select onchange="state.level=+this.value;save()">
+        ${["easy","medium","hard"].map((l,i)=>`
+        <option value="${i}"
+        ${state.level===i?"selected":""}>
+        ${t(l)}
+        </option>
+        `).join("")}
+        </select>
+
+        <button class="primary" onclick="startTest()">
+        ${t("start")}
+        </button>
+    </div>
+
+    <div class="panel">
+        <h2>${t("stats")}</h2>
+
+        <div class="grid">
+            <div class="stat">
+                <b>${state.attempts}</b>
+                <span>${t("attempts")}</span>
+            </div>
+
+            <div class="stat">
+                <b>${state.best}/5</b>
+                <span>${t("best")}</span>
+            </div>
+
+            <div class="stat">
+                <b>${state.errors.length}</b>
+                <span>${t("errors")}</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>${t("result")}</h2>
+
+        ${state.results.length?
+        state.results.slice(0,5).map(r=>`
+        <p>
+        ${esc(r.subject)} · ${r.grade}
+        <br>
+        ${r.score}/5 · ${t("mark")}: ${r.mark}
+        <br>
+        <small class="muted">${esc(r.date)}</small>
+        </p>
+        `).join(""):"—"}
+    </div>`;
+}
+
+/* =====================================
+   МАТЕМАТИКА
+===================================== */
+
+function mathTask(g,l,i){
+    let a=rand(2,8)+g;
+    let b=rand(2,6)+l;
+    let c=rand(3,12)+i;
+    let x=rand(2,12);
+
+    if(g===2){
+        if(l===0){
+            return [
+                `${a} + ${b} = ?`,
+                String(a+b)
+            ];
+        }
+
+        if(l===1){
+            return [
+                `${a} × ${b} − ${i+1} = ?`,
+                String(a*b-i-1)
+            ];
+        }
+
+        return [
+            `В ${b} коробках по ${a} карандашей. `+
+            `Убрали ${i+1} карандашей. Сколько осталось?`,
+            String(a*b-i-1)
+        ];
+    }
+
+    if(g<=4){
+        if(l===0){
+            return [
+                `${a} × ${b} + ${c} = ?`,
+                String(a*b+c)
+            ];
+        }
+
+        if(l===1){
+            return [
+                `Реши уравнение: x + ${a} = ${a+b}`,
+                String(b)
+            ];
+        }
+
+        return [
+            `Купили ${b} тетрадей по ${a} рублей `+
+            `и ручку за ${c} рублей. Сколько заплатили?`,
+            String(a*b+c)
+        ];
+    }
+
+    if(g===5){
+        if(l===0){
+            return [
+                `Найди значение: ${a} × ${b} − ${c}`,
+                String(a*b-c)
+            ];
+        }
+
+        if(l===1){
+            return [
+                `Реши: ${b}x + ${c} = ${b*x+c}`,
+                String(x)
+            ];
+        }
+
+        return [
+            `В первый день продали ${a*b} кг яблок, `+
+            `во второй — в ${b} раз меньше. `+
+            `Сколько кг продали за два дня?`,
+            String(a*b+a)
+        ];
+    }
+
+    if(g===6){
+        if(l===0){
+            return [
+                `Реши уравнение: ${b}x − ${c} = ${b*x-c}`,
+                String(x)
+            ];
+        }
+
+        if(l===1){
+            return [
+                `Реши уравнение: ${b}(x − ${c}) = ${b*x}`,
+                String(x+c)
+            ];
+        }
+
+        if(i%2===0){
+            return [
+                `Из ${a*b} кг муки использовали 1/${b} `+
+                `всей муки, а затем ${c} кг. `+
+                `Сколько килограммов осталось?`,
+                String(a*b-a-c)
+            ];
+        }
+
+        return [
+            `Найди ${b}% от ${a*100}.`,
+            String(a*b)
+        ];
+    }
+
+    if(g===7){
+        if(l===0){
+            return [
+                `Реши: ${b}x + ${c} = ${b*x+c}`,
+                String(x)
+            ];
+        }
+
+        if(l===1){
+            return [
+                `Реши: ${b}x + ${c} = `+
+                `${b-1}x + ${c+x}`,
+                String(x)
+            ];
+        }
+
+        return [
+            `Периметр прямоугольника ${2*(a+b)} см. `+
+            `Одна сторона ${a} см. Найди другую сторону.`,
+            String(b)
+        ];
+    }
+
+    if(g===8){
+        if(l===0){
+            return [
+                `Реши: ${b}(x + ${c}) = ${b*(x+c)}`,
+                String(x)
+            ];
+        }
+
+        if(l===1){
+            return [
+                `Найди положительный корень: x² = ${x*x}`,
+                String(x)
+            ];
+        }
+
+        return [
+            `Реши уравнение: x² − ${2*x}x + ${x*x} = 0`,
+            String(x)
+        ];
+    }
+
+    if(g===9){
+        if(l===0){
+            return [
+                `Найди сумму корней: `+
+                `x² − ${x+a}x + ${x*a} = 0`,
+                String(x+a)
+            ];
+        }
+
+        if(l===1){
+            return [
+                `Найди дискриминант: `+
+                `x² − ${2*x}x + ${a} = 0`,
+                String(4*x*x-4*a)
+            ];
+        }
+
+        return [
+            `Реши систему. Найди x: `+
+            `x + y = ${x+a}; x − y = ${x-a}.`,
+            String(x)
+        ];
+    }
+
+    if(g===10){
+        if(l===0){
+            return [
+                `Найди ${b}-й член арифметической `+
+                `прогрессии: a₁ = ${a}, d = ${c}.`,
+                String(a+(b-1)*c)
+            ];
+        }
+
+        if(l===1){
+            return [
+                `Найди сумму первых ${b} членов `+
+                `арифметической прогрессии: `+
+                `a₁ = ${a}, d = ${c}.`,
+                String(b*(2*a+(b-1)*c)/2)
+            ];
+        }
+
+        return [
+            `Найди производную функции y = ${a}x² `+
+            `в точке x = ${x}.`,
+            String(2*a*x)
+        ];
+    }
+
+    if(l===0){
+        return [
+            `Найди производную y = ${a}x² `+
+            `в точке x = ${x}.`,
+            String(2*a*x)
+        ];
+    }
+
+    if(l===1){
+        return [
+            `Найди сумму первых ${b} членов `+
+            `геометрической прогрессии: `+
+            `b₁ = ${a}, q = 2.`,
+            String(a*(2**b-1))
+        ];
+    }
+
+    return [
+        `Найди значение определённого интеграла `+
+        `от 0 до ${x} функции ${a}x. `+
+        `Ответ запиши числом.`,
+        String(a*x*x/2)
+    ];
+}
+
+/* =====================================
+   БАНКИ ПРЕДМЕТОВ
+
+   Формат:
+   [вопрос, правильный ответ]
+   Несколько допустимых ответов через |
+===================================== */
+
+const banks={
+
+russian:[
+[
+["Какая часть речи обозначает действие?","глагол"],
+["Сколько падежей в русском языке?","6|шесть"],
+["Как называется часть слова перед корнем?","приставка"],
+["Как называется противоположное по значению слово?","антоним"],
+["Какая часть речи обозначает предмет?","существительное"],
+["Как называется близкое по значению слово?","синоним"],
+["Как называется главная часть слова?","корень"],
+["Как называется часть слова после корня?","суффикс"]
+],
+[
+["Определи падеж: вижу землю.","винительный"],
+["Определи падеж: горжусь другом.","творительный"],
+["Определи часть речи слова «быстро».","наречие"],
+["Как называется изменение существительных по падежам?","склонение"],
+["Как называется связь в словосочетании «читать книгу»?","управление"],
+["Определи падеж: нет тетради.","родительный"],
+["Как называется предложение с несколькими грамматическими основами?","сложное"],
+["Как называется главный член, обозначающий действие подлежащего?","сказуемое"]
+],
+[
+["Как называется особая форма глагола, обозначающая признак по действию?","причастие"],
+["Как называется особая форма глагола, обозначающая добавочное действие?","деепричастие"],
+["Как называется связь в словосочетании «интересная книга»?","согласование"],
+["Как называется односоставное предложение с главным членом в форме подлежащего?","назывное"],
+["Как называется часть сложноподчинённого предложения, зависящая от главной?","придаточная"],
+["Как называется подчинительная связь без изменения зависимого слова?","примыкание"],
+["Как называется второстепенный член, обозначающий признак предмета?","определение"],
+["Как называется член предложения, обозначающий обстоятельства действия?","обстоятельство"]
+]
+],
+
+literature:[
+[
+["Кто написал «Муму»?","Тургенев"],
+["Кто написал «Каштанку»?","Чехов"],
+["Кто написал «Дубровского»?","Пушкин"],
+["Кто написал «Бородино»?","Лермонтов"],
+["Кто написал «Капитанскую дочку»?","Пушкин"],
+["Кто написал «Левшу»?","Лесков"],
+["Кто написал «Сказку о рыбаке и рыбке»?","Пушкин"]
+],
+[
+["Как называется художественное определение?","эпитет"],
+["Как называется переносное употребление слова по сходству?","метафора"],
+["Как называется народное произведение о богатырях?","былина"],
+["Кто написал «Тараса Бульбу»?","Гоголь"],
+["Кто написал «Евгения Онегина»?","Пушкин"],
+["Как называется противопоставление образов?","антитеза"],
+["Кто написал «Грозу»?","Островский"]
+],
+[
+["Кто написал «Героя нашего времени»?","Лермонтов"],
+["Как называется преувеличение в художественной речи?","гипербола"],
+["Как называется стихотворный размер с ударением на втором слоге?","ямб"],
+["Как называется размер с ударением на первом слоге двусложной стопы?","хорей"],
+["Кто написал «Отцы и дети»?","Тургенев"],
+["Кто написал «Преступление и наказание»?","Достоевский"],
+["Как называется изображение неживого как живого?","олицетворение"]
+]
+],
+
+history:[
+[
+["В каком году крестили Русь?","988"],
+["Кто крестил Русь?","Владимир|Владимир Святой"],
+["В каком году была Куликовская битва?","1380"],
+["В каком году произошло Ледовое побоище?","1242"],
+["Кто победил на Куликовом поле?","Дмитрий Донской"],
+["Кто был первым русским царём?","Иван Грозный|Иван IV"],
+["В каком году началась Великая Отечественная война?","1941"]
+],
+[
+["В каком году произошло нашествие Батыя на Русь?","1237"],
+["В каком году Иван IV стал царём?","1547"],
+["В каком году началась Первая мировая война?","1914"],
+["В каком году произошла Октябрьская революция?","1917"],
+["В каком году началась Отечественная война с Наполеоном?","1812"],
+["В каком году закончилась Великая Отечественная война?","1945"],
+["В каком году произошла первая русская революция?","1905"]
+],
+[
+["В каком году отменили крепостное право в России?","1861"],
+["Кто провёл реформы, названные Великими?","Александр II"],
+["В каком году образовался СССР?","1922"],
+["В каком году распался СССР?","1991"],
+["В каком году произошла Февральская революция?","1917"],
+["В каком году была принята Конституция РФ?","1993"],
+["В каком году началась холодная война (традиционная дата)?","1946|1947"]
+]
+],
+
+geo:[
+[
+["Как называется воздушная оболочка Земли?","атмосфера"],
+["Как называется водная оболочка Земли?","гидросфера"],
+["Как называется нижний слой атмосферы?","тропосфера"],
+["Как называется прибор для измерения давления?","барометр"],
+["Как называется прибор для измерения скорости ветра?","анемометр"],
+["Как называется угол между севером и направлением на объект?","азимут"],
+["Как называется твёрдая оболочка Земли?","литосфера"]
+],
+[
+["Как называется многолетний режим погоды?","климат"],
+["Как называется наука о землетрясениях?","сейсмология"],
+["Как называется граница речного бассейна?","водораздел"],
+["Как называется разрушение горных пород внешними силами?","выветривание"],
+["Как называется самая глубокая океаническая впадина?","Марианская|Марианская впадина"],
+["Как называется количество осадков за год?","годовая сумма осадков"],
+["Как называется уменьшенное изображение местности?","карта"]
+],
+[
+["Как называется движение воздуха от высокого давления к низкому в горизонтальном направлении?","ветер"],
+["Как называется область пониженного давления?","циклон"],
+["Как называется область повышенного давления?","антициклон"],
+["Как называется точка на поверхности Земли над очагом землетрясения?","эпицентр"],
+["Как называется граница между воздушными массами?","атмосферный фронт|фронт"],
+["Как называется переход воды из жидкого состояния в газообразное?","испарение"],
+["Как называется переход водяного пара в жидкость?","конденсация"]
+]
+],
+
+biology:[
+[
+["Основная единица живого организма?","клетка"],
+["Наука о растениях?","ботаника"],
+["Наука о животных?","зоология"],
+["Зелёный пигмент растений?","хлорофилл"],
+["Орган, перекачивающий кровь?","сердце"],
+["Наука о грибах?","микология"],
+["Как называется процесс образования органических веществ на свету?","фотосинтез"]
+],
+[
+["Наука о наследственности?","генетика"],
+["Как называется процесс испарения воды растением?","транспирация"],
+["Как называется структурная единица нервной системы?","нейрон"],
+["Как называется совокупность всех генов организма?","генотип"],
+["Сколько камер в сердце человека?","4|четыре"],
+["Как называется наука об отношениях организмов со средой?","экология"],
+["Как называется органоид, содержащий основную часть ДНК клетки?","ядро"]
+],
+[
+["Как называется деление клетки с сохранением числа хромосом?","митоз"],
+["Как называется деление, уменьшающее число хромосом вдвое?","мейоз"],
+["Как называется органоид, участвующий в синтезе белка?","рибосома"],
+["Как называется молекула — носитель наследственной информации?","ДНК"],
+["Как называется органоид клеточного дыхания?","митохондрия|митохондрии"],
+["Как называется проявление признаков организма?","фенотип"],
+["Как называется участок ДНК, несущий наследственную информацию?","ген"]
+]
+],
+
+physics:[
+[
+["Единица измерения массы в СИ?","килограмм|кг"],
+["Единица измерения времени в СИ?","секунда|с"],
+["Единица измерения силы?","ньютон|н"],
+["Единица измерения температуры в СИ?","кельвин|к"],
+["Единица измерения работы?","джоуль|дж"],
+["Единица измерения мощности?","ватт|вт"],
+["Единица измерения давления?","паскаль|па"]
+],
+[
+["Единица измерения силы тока?","ампер|а"],
+["Единица измерения напряжения?","вольт|в"],
+["Единица измерения сопротивления?","ом"],
+["Как называется сила притяжения тел к Земле?","сила тяжести"],
+["Как называется отношение массы к объёму?","плотность"],
+["Как называется сила, препятствующая относительному движению поверхностей?","сила трения|трение"],
+["Как называется энергия движения?","кинетическая"]
+],
+[
+["Как называется энергия взаимодействия тел?","потенциальная"],
+["Как называется закон сохранения количества движения?","закон сохранения импульса"],
+["Как называется колебание, распространяющееся в пространстве?","волна"],
+["Как называется число колебаний в секунду?","частота"],
+["Единица измерения частоты?","герц|гц"],
+["Как называется максимальное отклонение от положения равновесия?","амплитуда"],
+["Как называется время одного полного колебания?","период"]
+]
+],
+
+chemistry:[
+[
+["Запиши формулу воды.","H2O"],
+["Запиши символ железа.","Fe"],
+["Запиши символ натрия.","Na"],
+["Запиши формулу углекислого газа.","CO2"],
+["Запиши символ кальция.","Ca"],
+["Запиши символ кислорода.","O"],
+["Запиши символ водорода.","H"]
+],
+[
+["Запиши формулу серной кислоты.","H2SO4"],
+["Запиши формулу гидроксида натрия.","NaOH"],
+["Запиши формулу хлорида натрия.","NaCl"],
+["Запиши символ серебра.","Ag"],
+["Запиши символ золота.","Au"],
+["Запиши символ меди.","Cu"],
+["Как называется реакция кислоты с основанием?","нейтрализация"]
+],
+[
+["Как называется число протонов в ядре?","порядковый номер"],
+["Запиши формулу оксида кальция.","CaO"],
+["Запиши формулу карбоната кальция.","CaCO3"],
+["Запиши формулу оксида алюминия.","Al2O3"],
+["Запиши формулу гидроксида кальция.","Ca(OH)2"],
+["Как называется отдача электронов?","окисление"],
+["Как называется присоединение электронов?","восстановление"]
+]
+],
+
+english:[
+[
+["Переведи на английский: «окружающая среда».","environment"],
+["Переведи: «путешествовать».","travel"],
+["Переведи: «решение».","decision"],
+["Переведи: «возможность».","opportunity"],
+["Переведи: «друг».","friend"],
+["Переведи: «зима».","winter"],
+["Переведи: «школа».","school"]
+],
+[
+["She ___ to school every day. (go)","goes"],
+["I ___ already finished. (have)","have"],
+["Напиши прошедшую форму write.","wrote"],
+["Напиши третью форму take.","taken"],
+["Напиши сравнительную степень good.","better"],
+["They ___ playing now. (be)","are"],
+["He ___ a book yesterday. (read)","read"]
+],
+[
+["Напиши третью форму write.","written"],
+["Напиши третью форму speak.","spoken"],
+["If I ___ rich, I would travel. (be)","were"],
+["She has ___ her homework. (do)","done"],
+["Напиши прошедшую форму choose.","chose"],
+["The letter ___ sent yesterday. (be)","was"],
+["He has lived here ___ 2020.","since"]
+]
+]
+
+};
+
+/* =====================================
+   ДОПОЛНИТЕЛЬНЫЕ ГЕНЕРАТОРЫ
+===================================== */
+
+function physicsTask(g,l,i){
+    const a=rand(3,15)+i;
+    const b=rand(2,6)+l;
+
+    if(l===0){
+        return [
+            `Тело прошло ${a*b} м за ${b} с. `+
+            `Найди скорость в м/с.`,
+            String(a)
+        ];
+    }
+
+    if(l===1){
+        return [
+            `Масса тела ${a*b} кг, объём ${b} м³. `+
+            `Найди плотность в кг/м³.`,
+            String(a)
+        ];
+    }
+
+    if(g>=9){
+        return [
+            `Тело массой ${a} кг движется `+
+            `со скоростью ${b} м/с. `+
+            `Найди кинетическую энергию в джоулях.`,
+            String(a*b*b/2)
+        ];
+    }
+
+    return [
+        `Сила ${a} Н перемещает тело на ${b} м `+
+        `в направлении силы. Найди работу в джоулях.`,
+        String(a*b)
+    ];
+}
+
+function chemistryTask(g,l,i){
+    const n=rand(3,20)+i;
+
+    if(l===0){
+        return [
+            `Сколько атомов водорода в ${n} молекулах H₂O?`,
+            String(n*2)
+        ];
+    }
+
+    if(l===1){
+        return [
+            `Сколько атомов кислорода в ${n} молекулах H₂SO₄?`,
+            String(n*4)
+        ];
+    }
+
+    if(g>=9){
+        return [
+            `Найди массу ${n} моль воды. `+
+            `Молярная масса воды 18 г/моль. Ответ в граммах.`,
+            String(n*18)
+        ];
+    }
+
+    return [
+        `Сколько атомов кислорода в ${n} молекулах CO₂?`,
+        String(n*2)
+    ];
+}
+
+/* =====================================
+   СОЗДАНИЕ ТЕСТА
+===================================== */
+
+function makeQuestions(){
+    const g=Number(state.grade);
+    const l=Number(state.level);
+    const s=state.subject;
+
+    if(s==="math"){
+        return Array.from(
+            {length:5},(_,i)=>mathTask(g,l,i)
+        );
+    }
+
+    if(s==="physics"&&l>0){
+        return Array.from(
+            {length:5},(_,i)=>physicsTask(g,l,i)
+        );
+    }
+
+    if(s==="chemistry"&&l>0){
+        return Array.from(
+            {length:5},(_,i)=>chemistryTask(g,l,i)
+        );
+    }
+
+    let pool=banks[s][l];
+
+    if(g>=8&&l===0){
+        pool=[...banks[s][0],...banks[s][1]];
+    }
+
+    if(g<=4&&l===2){
+        pool=banks[s][1];
+    }
+
+    return shuffle(pool).slice(0,5);
+}
+
+function startTest(){
+    if(current.length&&!finished){
+        if(!confirm(
+            "Начать новый тест? Текущие ответы будут сброшены."
+        ))return;
+    }
+
+    current=makeQuestions();
+    answers=Array(5).fill("");
+    finished=false;
+    score=0;
+    mark=0;
+
+    state.testGrade=state.grade;
+    state.testSubject=state.subject;
+    state.testLevel=state.level;
+
+    tab("tasks");
+}
+
+function renderTasks(){
+    if(!current.length){
+        $("tasks").innerHTML=`
+        <div class="panel">
+            <h2>${t("tasks")}</h2>
+            <button class="primary"
+            onclick="tab('home')">
+            ${t("start")}
+            </button>
+        </div>`;
+        return;
+    }
+
+    $("tasks").innerHTML=`
+    <div class="panel">
+        <h2>
+        ${state.testGrade} ·
+        ${subjectName(state.testSubject)}
+        </h2>
+
+        <span class="tag">
+        ${t(["easy","medium","hard"][state.testLevel])}
+        </span>
+
+        <p id="counter"></p>
+
+        <div class="progress">
+            <div id="bar"></div>
+        </div>
+    </div>
+
+    ${current.map((q,i)=>{
+        const ok=isCorrect(answers[i],q);
+
+        return `
+        <div class="panel
+        ${finished?(ok?"good":"bad"):""}">
+
+            <div class="question-number">
+            ${t("task")} ${i+1} / 5
+            </div>
+
+            <p>${esc(q[0])}</p>
+
+            <input
+            id="answer${i}"
+            placeholder="${t("answer")}"
+            value="${esc(answers[i])}"
+            ${finished?"disabled":""}
+            oninput="answers[${i}]=this.value;progress()">
+
+            ${finished?`
+            <div class="feedback">
+                <b>${ok?"✓ "+t("correct"):"✗ "+t("wrong")}</b>
+                <p>${t("right")}:<br>
+                <strong>${esc(q[1].split("|")[0])}</strong>
+                </p>
+            </div>
+            `:""}
+
+        </div>`;
+    }).join("")}
+
+    ${finished?`
+    <div class="panel result">
+        <h2>${t("result")}</h2>
+        <div class="big-mark">${mark}</div>
+        <p>${t("mark")}</p>
+        <h2>${score} / 5</h2>
+
+        <div class="actions">
+            <button class="primary" onclick="startTest()">
+            ${t("again")}
+            </button>
+
+            <button onclick="tab('errors')">
+            ${t("errors")}
+            </button>
+
+            <button onclick="tab('home')">
+            ${t("back")}
+            </button>
+        </div>
+    </div>
+    `:`
+    <button class="primary" id="checkBtn"
+    onclick="checkTest()" disabled>
+    ${t("check")}
+    </button>
+    `}`;
+
+    progress();
+}
+
+function progress(){
+    let count=answers.filter(
+        a=>a.trim()!==""
+    ).length;
+
+    if($("bar")){
+        $("bar").style.width=count*20+"%";
+    }
+
+    if($("counter")){
+        $("counter").textContent=count+" / 5";
+    }
+
+    if($("checkBtn")){
+        $("checkBtn").disabled=count!==5||finished;
+    }
+}
+
+function checkTest(){
+    if(finished||answers.some(a=>!a.trim())){
+        return;
+    }
+
+    finished=true;
+    score=0;
+
+    current.forEach((q,i)=>{
+        if(isCorrect(answers[i],q)){
+            score++;
+        }else{
+            state.errors.unshift({
+                question:q[0],
+                answer:answers[i],
+                right:q[1].split("|")[0],
+                subject:subjectName(state.testSubject),
+                grade:state.testGrade,
+                level:state.testLevel,
+                date:new Date().toLocaleString()
+            });
+        }
+    });
+
+    mark=score===5?5:
+         score===4?4:
+         score===3?3:2;
+
+    state.attempts++;
+    state.best=Math.max(state.best,score);
+
+    state.results.unshift({
+        subject:subjectName(state.testSubject),
+        grade:state.testGrade,
+        score,
+        mark,
+        date:new Date().toLocaleString()
+    });
+
+    state.results=state.results.slice(0,100);
+    state.errors=state.errors.slice(0,500);
+
+    save();
+    renderTasks();
+    decorate();
+
+    document.querySelector(".result")
+    ?.scrollIntoView({behavior:"smooth"});
+}
+
+/* =====================================
+   ИСТОРИЯ ОШИБОК
+===================================== */
+
+function renderErrors(){
+    $("errors").innerHTML=`
+    <div class="panel">
+        <h2>${t("history")}</h2>
+        <p class="muted">
+        ${t("errors")}: ${state.errors.length}
+        </p>
+
+        <button onclick="clearErrors()">
+        ${t("clear")}
+        </button>
+    </div>
+
+    ${state.errors.length?
+    state.errors.map(e=>`
+    <div class="panel bad">
+
+        <span class="tag">
+        ${esc(e.subject)} · ${e.grade}
+        </span>
+
+        <h3 style="margin-top:12px">
+        ${esc(e.question)}
+        </h3>
+
+        <p>
+        ${t("answer")}:<br>
+        ${esc(e.answer)}
+        </p>
+
+        <div class="feedback">
+        ${t("right")}:<br>
+        <strong>${esc(e.right)}</strong>
+        </div>
+
+        <p class="muted">
+        <small>${esc(e.date)}</small>
+        </p>
+    </div>
+    `).join(""):`
+    <div class="panel">${t("empty")}</div>
+    `}`;
+}
+
+function clearErrors(){
+    if(confirm(t("clear")+"?")){
+        state.errors=[];
+        save();
+        renderErrors();
+        decorate();
+    }
+}
+
+/* =====================================
+   НАСТРОЙКИ
+===================================== */
+
+function renderSettings(){
+    $("settings").innerHTML=`
+    <div class="panel">
+        <h2>${t("settings")}</h2>
+
+        <label>${t("language")}</label>
+        <select onchange="changeLang(this.value)">
+        ${["ru","en","de"].map((l,i)=>`
+        <option value="${l}"
+        ${state.lang===l?"selected":""}>
+        ${["Русский","English","Deutsch"][i]}
+        </option>
+        `).join("")}
+        </select>
+
+        <label>${t("theme")}</label>
+        <select onchange="state.theme=this.value;save();applyTheme()">
+        ${["purple","red","black","blue"].map(c=>`
+        <option value="${c}"
+        ${state.theme===c?"selected":""}>
+        ${t(c)}
+        </option>
+        `).join("")}
+        </select>
+
+        <div class="setting">
+            <span>${t("snow")}</span>
+            <input type="checkbox"
+            ${state.snow?"checked":""}
+            onchange="state.snow=this.checked;save();snowEffect()">
+        </div>
+
+        <div class="setting">
+            <span>${t("drift")}</span>
+            <input type="checkbox"
+            ${state.drift?"checked":""}
+            onchange="state.drift=this.checked;save();decorate()">
+        </div>
+
+        <label>${t("speed")}</label>
+
+        <input type="range"
+        min="1" max="10"
+        value="${state.speed}"
+        style="width:100%;accent-color:var(--accent)"
+        onchange="state.speed=+this.value;save();snowEffect()">
+
+        <div class="actions">
+            <button onclick="resetAll()">
+            ${t("reset")}
+            </button>
+        </div>
+    </div>`;
+}
+
+function changeLang(lang){
+    state.lang=lang;
+    save();
+
+    document.documentElement.lang=lang;
+    nav();
+    tab("settings");
+}
+
+function resetAll(){
+    if(confirm(t("reset")+"?")){
+        localStorage.removeItem("knowledgePro");
+        location.reload();
+    }
+}
+
+/* =====================================
+   ЦВЕТОВЫЕ ТЕМЫ
+===================================== */
+
+function applyTheme(){
+    const themes={
+        purple:["#ed2453","#8134e5","#a348ff"],
+        red:["#ff3159","#a00028","#ff4268"],
+        black:["#555555","#252525","#aaaaaa"],
+        blue:["#277bff","#7138db","#589aff"]
+    };
+
+    const c=themes[state.theme]||themes.purple;
+
+    document.documentElement.style.setProperty(
+        "--gradient",
+        `linear-gradient(135deg,${c[0]},${c[1]})`
+    );
+
+    document.documentElement.style.setProperty(
+        "--accent",c[2]
+    );
+
+    document.body.style.backgroundImage=
+    `radial-gradient(ellipse at 5% 10%,${c[0]}40,transparent 45%),
+    radial-gradient(ellipse at 95% 35%,${c[1]}66,transparent 50%),
+    linear-gradient(145deg,#08060c,#160b20,#09070d)`;
+}
+
+/* =====================================
+   СНЕГ И СУГРОБЫ
+===================================== */
+
+function snowEffect(){
+    $("snow").innerHTML="";
+
+    if(!state.snow)return;
+
+    if(matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches)return;
+
+    for(let i=0;i<45;i++){
+        const f=document.createElement("span");
+
+        f.className="flake";
+        f.textContent="❄";
+
+        f.style.left=rand(0,100)+"%";
+        f.style.fontSize=rand(10,25)+"px";
+        f.style.opacity=Math.random()*.6+.2;
+
+        f.style.animationDuration=
+        (28-state.speed*2+Math.random()*5)+"s";
+
+        f.style.animationDelay=
+        -Math.random()*25+"s";
+
+        $("snow").append(f);
+    }
+}
+
+function decorate(){
+    document.querySelectorAll(".drift")
+    .forEach(e=>e.remove());
+
+    if(!state.drift)return;
+
+    document.querySelectorAll(".panel")
+    .forEach(p=>{
+        const d=document.createElement("div");
+        d.className="drift";
+        d.style.height=snowHeight+"px";
+        p.append(d);
+    });
+}
+
+setInterval(()=>{
+    if(!state.snow||!state.drift)return;
+
+    snowHeight=Math.min(22,snowHeight+1);
+
+    document.querySelectorAll(".drift")
+    .forEach(d=>{
+        d.style.height=snowHeight+"px";
+    });
+},8000);
+
+/* =====================================
+   ЗАПУСК
+===================================== */
+
+document.documentElement.lang=state.lang;
+
+nav();
+applyTheme();
+snowEffect();
+tab("home");
+
+</script>
+
+</body>
+</html>
